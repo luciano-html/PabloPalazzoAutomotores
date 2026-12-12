@@ -55,7 +55,7 @@ Critique 21/32 (Aceptable) y audit 15/20 (Bueno). Informes en `.impeccable/criti
 - **Pendiente del critique (P1/P2):** filtros colapsables en mobile; "Consultar" con doble sentido (precio y acción); WhatsApp en el estado vacío; más densidad en el catálogo de v5; bandas alternadas en v4; CTA más fuerte y ficha en noir en v1.
 - **No se hizo:** variante con precio visible. Hoy solo la Kangoo publica precio, y mostrar cuotas o "desde" sería inventar datos. Hace falta que el cliente confirme qué mostrar.
 - v0 no tiene el selector flotante (para no tocarlo).
-- La ficha, el mapa y el panel de gestión conservan el aspecto navy de v0 en todas las variantes. En v2 (clara) contrastan.
+- La ficha del auto y la foto ampliada toman el estilo de cada variante (`src/variants/shared/vx-modal.css`), igual que el mapa. El panel de gestión conserva el aspecto navy de v0.
 - Los 93 avisos `design-system-*` del detector sobre el código comparan contra `DESIGN.md`, que describe v0; no son defectos de las variantes.
 - Sin revisar: 768 px, navegación completa por teclado, la consola de v1 y v2, y una unidad en estado Reservado (no hay en los datos).
 - El mapa carga tiles de OpenStreetMap (igual que v0).
