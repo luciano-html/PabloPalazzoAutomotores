@@ -1,6 +1,6 @@
 # Pablo Palazzo Automotores · Catálogo web
 
-Catálogo web + panel de gestión para [@automotores.pablopalazzo](https://www.instagram.com/automotores.pablopalazzo/) (autos usados, Santo Tomé, Santa Fe). Vite + React + TypeScript, deploy automático a GitHub Pages.
+Catálogo web + panel de gestión para [@automotores.pablopalazzo](https://www.instagram.com/automotores.pablopalazzo/) (autos usados, Santo Tomé, Santa Fe). Vite + React + TypeScript, demo publicada en Vercel con tres propuestas (ver `docs/mockups.md`).
 
 ## Primer arranque
 

@@ -1,5 +1,5 @@
-/* Estructura compartida de las variantes v1–v5. Cada variante define sus tokens (--vx-*) y flourishes
-   en su propio CSS, scopeado por [data-variant]. Nada de esto toca a v0 (global.css queda intacto). */
+/* Estructura compartida de las propuestas v2–v4. Cada una define sus tokens (--vx-*) y flourishes
+   en su propio CSS, scopeado por [data-variant]. */
 
 .vx {
   /* tokens por defecto; las variantes los pisan */
@@ -834,7 +834,7 @@
   font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
-/* Secciones que reutilizan componentes de v0 (mapa, panel de gestión): se mantienen con su aspecto navy. */
+/* Secciones que reutilizan componentes base (mapa, panel de gestión): se mantienen con su aspecto navy. */
 .vx-legacy {
   background: var(--color-asphalt);
   color: var(--color-white);
@@ -901,29 +901,40 @@ main#inicio {
   min-height: 44px;
 }
 
-/* ───────── Selector de mockups ───────── */
+/* ───────── Selector de propuestas (chico, para no robar la vista) ───────── */
 .vx-switcher {
   position: fixed;
-  left: 0.75rem;
-  bottom: 0.75rem;
+  left: 0.6rem;
+  bottom: 0.6rem;
   z-index: 90;
-  padding: 0.5rem;
-  background: rgba(10, 12, 24, 0.94);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  justify-items: start;
+  gap: 4px;
   font-family: 'Barlow', system-ui, sans-serif;
   font-size: 0.8rem;
 }
+.vx-switcher-toggle {
+  min-height: 32px;
+  padding: 0 0.8rem !important;
+  border-radius: 100px;
+  background: rgba(10, 12, 24, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
 .vx-switcher ul {
-  display: grid;
-  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(10, 12, 24, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 .vx-switcher a {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  padding: 0 0.7rem;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 5px;
   text-decoration: none;
   color: #cfd3ee;
 }
@@ -931,34 +942,6 @@ main#inicio {
   background: #fff;
   color: #000;
   font-weight: 700;
-}
-.vx-switcher-id {
-  font-weight: 700;
-  opacity: 0.7;
-  min-width: 1.4rem;
-}
-.vx-switcher-hide {
-  width: 100%;
-  min-height: 44px;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #9aa0c8;
-}
-.vx-switcher-toggle {
-  position: fixed;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 90;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(10, 12, 24, 0.94);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  font-family: 'Barlow', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 0.8rem;
 }
 
 /* ───────── Responsive ───────── */
@@ -1104,7 +1087,7 @@ main#inicio {
   }
 }
 
-/* mapa y sucursales: reutiliza el componente de v0, con tipografía y variables de cada variante */
+/* mapa y sucursales: reutiliza el componente base, con tipografía y variables de cada variante */
 .vx .vx-map {
   font-family: var(--vx-font-body);
 }
@@ -1157,7 +1140,7 @@ main#inicio {
   scroll-margin-top: var(--vx-bar-h);
 }
 
-/* Entrada de los textos del hero al cambiar de auto (v3 y v5): suben y aparecen, escalonados */
+/* Entrada de los textos del hero al cambiar de auto (v3): suben y aparecen, escalonados */
 .vx[data-text-rise] .vx-slide[data-state='active'] .vx-slide-brand,
 .vx[data-text-rise] .vx-slide[data-state='active'] .vx-slide-model,
 .vx[data-text-rise] .vx-slide[data-state='active'] .vx-chips,

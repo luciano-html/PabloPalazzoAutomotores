@@ -1,50 +1,41 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { VARIANTS, VariantId } from './variantsMeta';
 
-/** Selector flotante para saltar entre mockups durante la demo. Ocultable; vive abajo a la izquierda. */
+/** Selector de propuestas: una píldora chica abajo a la izquierda que abre un menú compacto. */
 export function VariantSwitcher({ current }: { current: VariantId }) {
-  const [open, setOpen] = useState<boolean>(() => {
-    try {
-      const saved = window.sessionStorage.getItem('vx-switcher');
-      if (saved) return saved !== 'closed';
-      // en pantallas chicas arranca plegado para no tapar el botón "Conocé más"
-      return window.innerWidth > 720;
-    } catch {
-      return true;
-    }
-  });
+  const [open, setOpen] = useState(false);
 
-  const set = (next: boolean) => {
-    setOpen(next);
-    try {
-      window.sessionStorage.setItem('vx-switcher', next ? 'open' : 'closed');
-    } catch {
-      /* sessionStorage no disponible */
-    }
-  };
-
-  if (!open) {
-    return (
-      <button type="button" className="vx-switcher-toggle" onClick={() => set(true)} aria-label="Mostrar selector de mockups">
-        {current}
-      </button>
-    );
-  }
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <nav className="vx-switcher" aria-label="Elegir mockup">
-      <ul>
-        {VARIANTS.map((v) => (
-          <li key={v.id}>
-            <a href={v.href} aria-current={v.id === current ? 'page' : undefined}>
-              <span className="vx-switcher-id">{v.short}</span>
-              <span className="vx-switcher-name">{v.id === 'v0' ? 'v0 · Diseño actual' : v.name}</span>
-            </a>
+    <nav className="vx-switcher" aria-label="Elegir propuesta">
+      {open && (
+        <ul id="vx-switcher-menu">
+          <li>
+            <a href="./">Inicio</a>
           </li>
-        ))}
-      </ul>
-      <button type="button" className="vx-switcher-hide" onClick={() => set(false)} aria-label="Ocultar selector de mockups">
-        Ocultar
+          {VARIANTS.map((v) => (
+            <li key={v.id}>
+              <a href={v.href} aria-current={v.id === current ? 'page' : undefined}>
+                {v.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button
+        type="button"
+        className="vx-switcher-toggle"
+        aria-expanded={open}
+        aria-controls="vx-switcher-menu"
+        onClick={() => setOpen(!open)}
+      >
+        Propuestas
       </button>
     </nav>
   );

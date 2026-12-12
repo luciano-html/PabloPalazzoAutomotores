@@ -1,6 +1,6 @@
-/* Ficha del auto (VehicleModal) y foto ampliada con la piel de cada variante.
-   El componente es el de v0 y queda fuera del contenedor .vx, por eso se scopea por
-   html[data-variant] (lo pone mountVariant). v0 no carga este archivo. */
+/* Ficha del auto (VehicleModal) y foto ampliada con la piel de cada propuesta.
+   El componente queda fuera del contenedor .vx, por eso se scopea por html[data-variant]
+   (lo pone mountVariant). */
 
 /* ───────── común: el título, el precio y las cifras toman la tipografía de la variante ───────── */
 html[data-variant] dialog {
@@ -30,54 +30,6 @@ html[data-variant] dialog .detail-spec-val {
 html[data-variant] dialog .btn-icon-close {
   width: 44px;
   height: 44px;
-}
-
-/* ───────── v1 · Noir editorial: grafito, peso liviano, sin cajas ───────── */
-html[data-variant='v1'] dialog {
-  --font-display: 'Archivo Variable', system-ui, sans-serif;
-  --font-body: 'Archivo Variable', system-ui, sans-serif;
-  --radius-chamfer: 0px;
-  --color-asphalt: #101319;
-  --color-bay: #101319;
-  --color-steel: #101319;
-  --color-white: #f2f2f0;
-  --color-ink-secondary: #b6b7bd;
-  --color-ink-muted: #8f9097;
-  --color-border: rgba(242, 242, 240, 0.14);
-  --color-border-strong: rgba(242, 242, 240, 0.28);
-  --color-accent-vivid: #f2f2f0;
-  --m-title-weight: 200;
-  --m-title-style: normal;
-  --m-title-transform: none;
-  --m-title-tracking: -0.03em;
-  --m-num-weight: 300;
-}
-html[data-variant='v1'] dialog h1 {
-  font-size: clamp(2.2rem, 4vw, 3.4rem) !important;
-}
-html[data-variant='v1'] dialog .detail-spec-box {
-  background: transparent;
-  border-width: 1px 0 0;
-  padding-inline: 0;
-}
-html[data-variant='v1'] dialog .status-badge {
-  clip-path: none;
-  padding: 0.3rem 0.7rem;
-  background: transparent;
-  border: 1px solid var(--color-border-strong);
-  color: var(--color-white);
-  font-style: normal;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  font-size: 0.75rem;
-}
-html[data-variant='v1'] dialog .btn-primary,
-html[data-variant='v1'] dialog .carousel-expand-btn {
-  font-style: normal;
-  font-weight: 500;
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 /* ───────── v2 · Claridad corporativa: claro, azul de marca, esquinas suaves ───────── */
@@ -261,60 +213,22 @@ html[data-variant='v4'] dialog .carousel-expand-btn {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
 }
 
-/* ───────── v5 · Flyer Palazzo: título gigante, chips con borde naranja, franja ───────── */
-html[data-variant='v5'] dialog {
-  border: 2px solid var(--color-accent);
-  --m-num-weight: 800;
-}
-html[data-variant='v5'] dialog h1 {
-  font-size: clamp(2.6rem, 4.6vw, 3.8rem) !important;
-  line-height: 0.9;
-}
-html[data-variant='v5'] dialog h1::after {
-  content: '';
-  display: block;
-  width: 7rem;
-  height: 8px;
-  margin-top: 0.6rem;
-  background: var(--color-accent);
-  transform: skewX(-24deg);
-}
-html[data-variant='v5'] dialog .modal-content > div > div.tabular {
-  color: var(--color-accent) !important;
-  font-size: 2rem !important;
-}
-html[data-variant='v5'] dialog .detail-spec-box {
-  border: 2px solid var(--color-accent);
-  transform: skewX(-6deg);
-}
-html[data-variant='v5'] dialog .detail-spec-val {
-  font-style: italic;
-  text-transform: uppercase;
-  font-size: 1.35rem;
-}
-html[data-variant='v5'] dialog .btn-primary {
-  font-size: 1.3rem;
-  text-transform: uppercase;
-}
-
 /* fondo oscurecido y controles sobre la foto, en el tono de cada variante (no en el navy de v0) */
-html[data-variant='v1'] dialog { --m-over: rgba(16, 19, 25, 0.9); }
 html[data-variant='v3'] dialog { --m-over: rgba(20, 22, 26, 0.9); }
 html[data-variant='v4'] dialog { --m-over: rgba(10, 13, 28, 0.9); }
-html[data-variant='v1'] dialog::backdrop { background: rgba(6, 7, 10, 0.86); }
 html[data-variant='v3'] dialog::backdrop { background: rgba(10, 11, 13, 0.86); }
 html[data-variant='v4'] dialog::backdrop { background: rgba(5, 7, 16, 0.86); }
-html:is([data-variant='v1'], [data-variant='v3'], [data-variant='v4']) dialog :is(.carousel-btn, .carousel-expand-btn) {
+html:is([data-variant='v3'], [data-variant='v4']) dialog :is(.carousel-btn, .carousel-expand-btn) {
   background-color: var(--m-over);
 }
-html:is([data-variant='v1'], [data-variant='v3'], [data-variant='v4']) dialog :is(.carousel-btn, .carousel-expand-btn):hover {
+html:is([data-variant='v3'], [data-variant='v4']) dialog :is(.carousel-btn, .carousel-expand-btn):hover {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
-html:is([data-variant='v1'], [data-variant='v3'], [data-variant='v4']) dialog :is(.carousel-viewport, .lightbox-stage) {
+html:is([data-variant='v3'], [data-variant='v4']) dialog :is(.carousel-viewport, .lightbox-stage) {
   background-color: var(--color-asphalt);
 }
-html:is([data-variant='v1'], [data-variant='v3'], [data-variant='v4']) dialog.lightbox-dialog {
+html:is([data-variant='v3'], [data-variant='v4']) dialog.lightbox-dialog {
   background-color: var(--color-asphalt);
 }
 
