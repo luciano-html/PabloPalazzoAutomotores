@@ -1,0 +1,185 @@
+/* V3 · Ingeniería / tech — Nissan / Honda. El auto como ficha técnica. */
+html[data-variant='v3'] {
+  background: #14161a;
+}
+
+.vx[data-variant='v3'] {
+  --vx-bg: #14161a;
+  --vx-surface: #1a1d23;
+  --vx-ink: #e9ebef;
+  --vx-ink-2: #8b93a3;
+  --vx-line: #2a2e36;
+  --vx-brand: #2f6bff;
+  --vx-accent: #ec8a2c;
+  --vx-accent-ink: #0a0f3d;
+  --vx-bar-bg: rgba(20, 22, 26, 0.86);
+  --vx-side-bg: #14161a;
+  --vx-font-display: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --vx-font-body: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --vx-font-num: 'IBM Plex Mono', ui-monospace, monospace;
+  --vx-title-weight: 600;
+  --vx-title-style: normal;
+  --vx-title-transform: uppercase;
+  --vx-title-tracking: 0.005em;
+  --vx-hero-t: 600ms;
+}
+
+.vx[data-variant='v3'] .tabular,
+.vx[data-variant='v3'] .vx-specs dd,
+.vx[data-variant='v3'] .vx-card-price,
+.vx[data-variant='v3'] .vx-counter,
+.vx[data-variant='v3'] .vx-card-index,
+.vx[data-variant='v3'] .vx-chips {
+  font-family: var(--vx-font-num);
+}
+
+.vx[data-variant='v3'] .vx-bar {
+  border-bottom: 1px solid var(--vx-line);
+}
+.vx[data-variant='v3'] .vx-bar-link,
+.vx[data-variant='v3'] .vx-bar-search {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+}
+
+/* hero: wipe con clip-path + fila de datos en monoespaciada */
+.vx[data-variant='v3'] .vx-slide[data-state='active'] {
+  animation: v3-wipe 600ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes v3-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.vx[data-variant='v3'] .vx-slide-title {
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+}
+.vx[data-variant='v3'] .vx-slide-brand {
+  font-family: var(--vx-font-num);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--vx-brand);
+  opacity: 1;
+}
+.vx[data-variant='v3'] .vx-slide-sub {
+  display: none;
+}
+.vx[data-variant='v3'] .vx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+.vx[data-variant='v3'] .vx-chips li {
+  padding: 0.35rem 1rem;
+  border-left: 2px solid var(--vx-brand);
+  background: rgba(20, 22, 26, 0.7);
+  margin-right: 2px;
+}
+.vx[data-variant='v3'] .vx-pill {
+  border-radius: 0;
+}
+.vx[data-variant='v3'] .vx-pill:hover {
+  background: var(--vx-brand);
+  color: #fff;
+}
+.vx[data-variant='v3'] .vx-icon-btn {
+  border-radius: 0;
+}
+
+.vx[data-variant='v3'] .vx-h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+.vx[data-variant='v3'] .vx-head {
+  border-bottom: 2px solid var(--vx-ink);
+  padding-bottom: 0.75rem;
+}
+.vx[data-variant='v3'] .vx-head-meta {
+  font-family: var(--vx-font-num);
+}
+.vx[data-variant='v3'] .vx-grid {
+  gap: 1px;
+  background: var(--vx-line);
+  border: 1px solid var(--vx-line);
+}
+.vx[data-variant='v3'] .vx-card {
+  background: var(--vx-bg);
+}
+.vx[data-variant='v3'] .vx-card-media {
+  aspect-ratio: 4 / 3;
+}
+.vx[data-variant='v3'] .vx-card-index {
+  display: block;
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  background: rgba(20, 22, 26, 0.85);
+  font-size: 0.75rem;
+  color: var(--vx-brand);
+}
+.vx[data-variant='v3'] .vx-card-line,
+.vx[data-variant='v3'] .vx-card-version {
+  display: none;
+}
+.vx[data-variant='v3'] .vx-card-version {
+  display: block;
+  min-height: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+.vx[data-variant='v3'] .vx-specs {
+  display: block;
+  margin: 0.75rem 0 0.5rem;
+  border-top: 1px solid var(--vx-line);
+}
+.vx[data-variant='v3'] .vx-specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.38rem 0;
+  border-bottom: 1px solid var(--vx-line);
+  font-size: 0.84rem;
+}
+.vx[data-variant='v3'] .vx-specs dt {
+  color: var(--vx-ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  align-self: center;
+}
+.vx[data-variant='v3'] .vx-specs dd {
+  margin: 0;
+  text-align: right;
+}
+.vx[data-variant='v3'] .vx-card-price {
+  color: var(--vx-brand);
+}
+.vx[data-variant='v3'] .vx-badge {
+  font-family: var(--vx-font-num);
+  background: rgba(20, 22, 26, 0.88);
+  font-size: 0.66rem;
+}
+.vx[data-variant='v3'] .vx-badge[data-status='disponible'] {
+  background: rgba(20, 22, 26, 0.88);
+  color: #fff;
+  border-left: 2px solid var(--vx-accent);
+}
+.vx[data-variant='v3'] .vx-cat input:checked + span {
+  background: var(--vx-brand);
+  border-color: var(--vx-brand);
+  color: #fff;
+}
+.vx[data-variant='v3'] .vx-cat span,
+.vx[data-variant='v3'] .vx-btn {
+  border-radius: 0;
+}
+.vx[data-variant='v3'] .vx-btn-wa {
+  background: var(--vx-accent);
+}
