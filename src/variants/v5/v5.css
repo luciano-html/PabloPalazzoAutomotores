@@ -106,31 +106,6 @@ html[data-variant='v5'] {
   background: #fff;
   color: #1b2236;
 }
-.vx[data-variant='v5'] .vx-slide[data-state='active'] .vx-slide-brand,
-.vx[data-variant='v5'] .vx-slide[data-state='active'] .vx-slide-model,
-.vx[data-variant='v5'] .vx-slide[data-state='active'] .vx-chips,
-.vx[data-variant='v5'] .vx-slide[data-state='active'] .vx-pill {
-  animation: v5-rise 520ms var(--vx-ease) both;
-}
-.vx[data-variant='v5'] .vx-slide[data-state='active'] .vx-slide-model {
-  animation-delay: 80ms;
-}
-.vx[data-variant='v5'] .vx-slide[data-state='active'] .vx-chips {
-  animation-delay: 170ms;
-}
-.vx[data-variant='v5'] .vx-slide[data-state='active'] .vx-pill {
-  animation-delay: 240ms;
-}
-@keyframes v5-rise {
-  from {
-    opacity: 0;
-    transform: translateY(34px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 .vx[data-variant='v5'] .vx-marker-fill {
   background: var(--vx-accent);
 }

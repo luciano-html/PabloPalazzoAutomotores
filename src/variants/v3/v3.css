@@ -107,11 +107,9 @@ html[data-variant='v3'] {
 }
 .vx[data-variant='v3'] .vx-grid {
   gap: 1px;
-  background: var(--vx-line);
-  border: 1px solid var(--vx-line);
 }
 .vx[data-variant='v3'] .vx-card {
-  background: var(--vx-bg);
+  background: var(--vx-surface);
 }
 .vx[data-variant='v3'] .vx-card-media {
   aspect-ratio: 4 / 3;

@@ -44,7 +44,8 @@ function smoothTo(id: string, focusSearch = false) {
 export function VariantApp({ variant }: { variant: VariantId }) {
   const app = useVariantApp();
   const { config, vehicles, hero, heroSlides } = app;
-  const heroMode = VARIANTS.find((v) => v.id === variant)?.heroMode ?? 'track';
+  const meta = VARIANTS.find((v) => v.id === variant);
+  const heroMode = meta?.heroMode ?? 'track';
 
   const [navOpen, setNavOpen] = useState(false);
   const [navSection, setNavSection] = useState<NavSectionId>('catalogo');
@@ -101,7 +102,7 @@ export function VariantApp({ variant }: { variant: VariantId }) {
 
   return (
     <>
-      <div className="vx" data-variant={variant} data-hero-mode={heroMode}>
+      <div className="vx" data-variant={variant} data-hero-mode={heroMode} data-text-rise={meta?.textRise ? 'true' : undefined}>
         <a className="vx-skip" href="#catalogo">
           Saltar al catálogo
         </a>

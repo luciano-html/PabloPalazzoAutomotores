@@ -45,6 +45,10 @@ Critique 21/32 (Aceptable) y audit 15/20 (Bueno). Informes en `.impeccable/criti
 - **Mapa y sucursales:** ya no es el navy de v0 en todas; toma la paleta y la tipografía de cada variante (v2 en claro; las teselas del mapa siguen oscuras).
 - **Barra superior:** "Financiación y Canje" y "Sucursales" hacen scroll a su sección en desktop, en lugar de abrir el sidebar. Esto **se aparta del brief original** ("al tocar cualquier ítem se abre el sidebar"), por decisión posterior. Catálogo, Marcas y Contacto siguen abriendo el sidebar, y en mobile el menú hamburguesa lista las 5 secciones.
 
+## Ajustes a v3 (variante principal)
+- **Entrada de textos del hero:** v3 usa la misma que v5 (marca, modelo, fila de datos y botón suben y aparecen, escalonados 0 / 80 / 170 / 240 ms, 520 ms). Vive en `vx-base.css` (`[data-text-rise]`) y la comparten ambas variantes.
+- **Catálogo:** 1 px de separación entre tarjetas, mostrando el fondo de la página (sin línea gris); las tarjetas pasan a `#1a1d23` para leerse como bloques. Aplica también a la vista de lista.
+
 ## Pendientes y diferencias con el brief
 - **No se hizo:** conteo animado de números en v3.
 - **No se hizo:** capturas ni comparación lado a lado con v0 (pediste demos funcionando).

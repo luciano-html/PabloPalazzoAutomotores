@@ -1153,3 +1153,30 @@ main#inicio {
 #sucursal {
   scroll-margin-top: var(--vx-bar-h);
 }
+
+/* Entrada de los textos del hero al cambiar de auto (v3 y v5): suben y aparecen, escalonados */
+.vx[data-text-rise] .vx-slide[data-state='active'] .vx-slide-brand,
+.vx[data-text-rise] .vx-slide[data-state='active'] .vx-slide-model,
+.vx[data-text-rise] .vx-slide[data-state='active'] .vx-chips,
+.vx[data-text-rise] .vx-slide[data-state='active'] .vx-pill {
+  animation: vx-rise 520ms var(--vx-ease) both;
+}
+.vx[data-text-rise] .vx-slide[data-state='active'] .vx-slide-model {
+  animation-delay: 80ms;
+}
+.vx[data-text-rise] .vx-slide[data-state='active'] .vx-chips {
+  animation-delay: 170ms;
+}
+.vx[data-text-rise] .vx-slide[data-state='active'] .vx-pill {
+  animation-delay: 240ms;
+}
+@keyframes vx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
