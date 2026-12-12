@@ -57,6 +57,17 @@
     }
   }
 
+  // El modal muestra una versión chica (320–480 px); el srcset trae hasta 1080 px.
+  function largest(im) {
+    const candidates = (im.srcset || '')
+      .split(',')
+      .map((part) => part.trim().split(/\s+/))
+      .filter(([url]) => url)
+      .map(([url, w]) => ({ url, w: parseInt(w, 10) || 0 }))
+      .sort((a, b) => b.w - a.w);
+    return candidates[0]?.url || im.currentSrc || im.src;
+  }
+
   async function collectCarousel() {
     const dlg = document.querySelector('div[role="dialog"] article') || document.querySelector('article');
     const urls = [];
@@ -64,7 +75,7 @@
     const grab = () => {
       dlg.querySelectorAll('img').forEach((im) => {
         const r = im.getBoundingClientRect();
-        const src = im.currentSrc || im.src;
+        const src = largest(im);
         const key = src.split('?')[0];
         if (src.includes('fbcdn') && r.width > 200 && !seen.has(key)) {
           seen.add(key);
