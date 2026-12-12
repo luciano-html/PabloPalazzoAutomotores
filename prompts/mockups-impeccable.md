@@ -19,6 +19,16 @@ Usá el skill **impeccable** (`/impeccable`) sobre este repo para diseñar e imp
 
 No vuelvas a preguntar lo que ya responden esos archivos. Si `PRODUCT.md` o `DESIGN.md` ya existen, no corras `teach` de nuevo.
 
+## 0.1 Guardar el diseño actual como base (ANTES de tocar nada)
+
+El diseño que hay hoy en el repo es la **base de comparación (v0)** y tiene que quedar intacto para poder ver las diferencias con cada mockup:
+
+1. Antes del primer cambio creá un tag de git: `git tag diseno-base-v0`. Así siempre se puede volver con `git checkout diseno-base-v0` o comparar con `git diff diseno-base-v0`.
+2. **No modifiques** el diseño actual: `src/App.tsx` (su markup), `src/styles/global.css` y los componentes de `src/components/` que usa v0. Si necesitás extraer lógica compartida (hooks del hero, filtros, sidebar), hacelo sin cambiar cómo se ve v0. Al terminar, v0 tiene que verse **pixel por pixel igual** que en el tag.
+3. v0 se ve sin parámetro y también con `?v=0`, y es la primera opción del selector de variantes ("v0 · Diseño actual").
+4. Sacá capturas con Playwright de v0 y de cada variante en 375 px y 1440 px (primer viewport + página completa) y guardalas en `docs/mockups/capturas/` (ej. `v0-1440.png`, `v3-375-full.png`). Son capturas de la propia web, no imágenes generadas.
+5. En `docs/mockups.md`, cada variante va comparada contra v0 (captura lado a lado y una lista de qué cambia: header, hero, cards, tipografía, paleta, densidad).
+
 ## 1. Investigación previa (obligatoria, ANTES de diseñar)
 
 Navegá y estudiá sitios oficiales de venta de autos de renombre. Mínimo:
@@ -82,9 +92,9 @@ La marca Pablo Palazzo (nombre, logo `PalazzoEmblem`, azul del logo y naranja) t
 
 ## 4. Implementación de las variantes
 
-- Las 5 viven **dentro de la app** y se eligen con `?v=1` … `?v=5`. Sin parámetro se ve el catálogo actual (v0).
+- Las 5 viven **dentro de la app** y se eligen con `?v=1` … `?v=5`. Sin parámetro (o con `?v=0`) se ve el diseño actual intacto (ver 0.1).
 - Estructura sugerida: `src/variants/v1/…v5/` con su layout, header, hero y estilos **scopeados** (ej. `[data-variant="v3"] …` o CSS Modules) para que no se pisen entre sí ni con `global.css`. Compartí la lógica (estado de vehículos, filtros, hero timer, sidebar) en hooks y componentes comunes (ej. `src/shared/useHeroCarousel.ts`, `src/shared/SideNav.tsx`) y variá solo la piel.
-- Agregá un selector flotante chico ("Variante 0–5") para saltar entre mockups durante la demo. Que sea ocultable y no tape el CTA de WhatsApp.
+- Agregá un selector flotante chico ("v0 · Diseño actual" + Variantes 1–5) para saltar entre mockups durante la demo. Que sea ocultable y no tape el CTA de WhatsApp.
 - Tipografías: solo libres (Google Fonts / OFL), **self-hosted** en `src/assets/fonts/` como hoy. Nada de CDNs externos.
 - Responsive real: 375, 768, 1280 y 1440 px. Targets táctiles ≥ 44px.
 - `npm run build` tiene que pasar sin errores ni warnings de TypeScript.
@@ -97,6 +107,7 @@ La marca Pablo Palazzo (nombre, logo `PalazzoEmblem`, azul del logo y naranja) t
 ## 6. Cierre
 
 Al terminar cada variante corré la revisión final de impeccable (critique/audit) y corregí lo que marque. Al final dejá `docs/mockups.md` con:
-- una tabla de las 5 variantes: nombre, referencia de marca, paleta, tipografías, qué la hace distinta y URL `?v=N`;
+- una tabla con v0 (diseño actual) y las 5 variantes: nombre, referencia de marca, paleta, tipografías, qué la hace distinta y URL `?v=N`;
+- la comparación de cada variante contra v0, con las capturas de `docs/mockups/capturas/`;
 - tu recomendación de cuál mostrarle primero al cliente y por qué;
 - los pendientes o dudas abiertas.
