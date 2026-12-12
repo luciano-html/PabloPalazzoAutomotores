@@ -171,6 +171,9 @@
   margin-inline: auto;
 }
 .vx-bar-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 44px;
   padding-inline: 0.85rem;
   font-size: 0.75rem;
