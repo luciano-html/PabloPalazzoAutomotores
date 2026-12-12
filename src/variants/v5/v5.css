@@ -261,10 +261,16 @@ html[data-variant='v5'] {
 .vx[data-variant='v5'] .vx-finance {
   background: #0d1345;
 }
-.vx[data-variant='v5'] .vx-finance li a {
+.vx[data-variant='v5'] .vx-finance-more strong {
   font-family: var(--vx-font-display);
   font-style: italic;
   font-weight: 800;
   text-transform: uppercase;
+  font-size: 1.35rem;
+}
+.vx[data-variant='v5'] .vx-finance-figure {
+  text-shadow: 6px 6px 0 rgba(236, 138, 44, 0.18);
+}
+.vx[data-variant='v5'] .vx-finance-cta {
   font-size: 1.2rem;
 }

@@ -40,9 +40,15 @@ Critique 21/32 (Aceptable) y audit 15/20 (Bueno). Informes en `.impeccable/criti
 - **Todas:** miniaturas de 540 px para las tarjetas (`scripts/miniaturas-tarjetas.js`, `public/vehicles/thumbs/`, mismas fotos reducidas), franja "Financiación y canje" en la página, marcadores y botones a 44 px, scroll del body y de `html` bloqueado con el sidebar abierto, `BUSCAR` solo con ícono bajo 420 px, reduced-motion sin zoom ni desplazamiento en hover.
 - Detector sobre las páginas renderizadas: **0 hallazgos** en las 5 a 1440 y 390 px (antes 13–16 en v1 y v3).
 
+## Segunda ronda (critique 24/32)
+- **Financiación y canje:** ahora es un bloque de conversión por variante: "50%" grande, "Entrega del 50% y el resto en cuotas" y un botón "Consultá tu financiación" que abre WhatsApp con el mensaje armado, más "Tomamos tu usado" y "Consignaciones" con una línea cada uno.
+- **Mapa y sucursales:** ya no es el navy de v0 en todas; toma la paleta y la tipografía de cada variante (v2 en claro; las teselas del mapa siguen oscuras).
+- **Barra superior:** "Financiación y Canje" y "Sucursales" hacen scroll a su sección en desktop, en lugar de abrir el sidebar. Esto **se aparta del brief original** ("al tocar cualquier ítem se abre el sidebar"), por decisión posterior. Catálogo, Marcas y Contacto siguen abriendo el sidebar, y en mobile el menú hamburguesa lista las 5 secciones.
+
 ## Pendientes y diferencias con el brief
 - **No se hizo:** conteo animado de números en v3.
 - **No se hizo:** capturas ni comparación lado a lado con v0 (pediste demos funcionando).
+- **Pendiente del critique (P1/P2):** filtros colapsables en mobile; "Consultar" con doble sentido (precio y acción); WhatsApp en el estado vacío; más densidad en el catálogo de v5; bandas alternadas en v4; CTA más fuerte y ficha en noir en v1.
 - **No se hizo:** variante con precio visible. Hoy solo la Kangoo publica precio, y mostrar cuotas o "desde" sería inventar datos. Hace falta que el cliente confirme qué mostrar.
 - v0 no tiene el selector flotante (para no tocarlo).
 - La ficha, el mapa y el panel de gestión conservan el aspecto navy de v0 en todas las variantes. En v2 (clara) contrastan.

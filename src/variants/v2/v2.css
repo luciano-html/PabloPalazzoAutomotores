@@ -136,3 +136,21 @@ html[data-variant='v2'] {
 .vx[data-variant='v2'] .vx-backdrop {
   background: rgba(27, 34, 54, 0.45);
 }
+
+/* mapa y sucursales en claro (el mapa en sí conserva sus teselas oscuras) */
+.vx[data-variant='v2'] .vx-map {
+  --color-asphalt: #f3f4f8;
+  --color-bay: #ffffff;
+  --color-steel: #e6e8f1;
+  --color-white: #1b2236;
+  --color-ink-secondary: #3f465c;
+  --color-ink-muted: #5a6178;
+  --color-border: #dcdfea;
+  --color-border-strong: #b9bfd2;
+  --color-accent-vivid: #1c2680;
+  --color-accent-text: #1c2680;
+}
+.vx[data-variant='v2'] .vx-finance-figure {
+  color: var(--vx-brand);
+  font-weight: 200;
+}

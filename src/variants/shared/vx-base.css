@@ -1028,51 +1028,88 @@ main#inicio {
   }
 }
 
-/* ───────── Franja Financiación y canje ───────── */
+/* ───────── Financiación y canje ───────── */
 .vx-finance {
   border-block: 1px solid var(--vx-line);
-  padding-block: clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
   background: var(--vx-surface);
 }
 .vx-finance-inner {
   display: grid;
-  grid-template-columns: 1.1fr 2fr;
-  gap: 1.5rem 3rem;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
-.vx-finance h2 {
-  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
-}
-.vx-finance p {
-  color: var(--vx-ink-2);
-  margin-top: 0.6rem;
-  max-width: 40ch;
-}
-.vx-finance ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-.vx-finance li a {
+.vx-finance-lead {
   display: flex;
   align-items: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+.vx-finance-figure {
+  flex: none;
+  font-family: var(--vx-font-display);
+  font-style: var(--vx-title-style);
+  font-weight: var(--vx-title-weight);
+  font-size: clamp(4.5rem, 12vw, 9rem);
+  line-height: 0.85;
+  letter-spacing: var(--vx-title-tracking);
+  color: var(--vx-accent);
+}
+.vx-finance h2 {
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  text-wrap: balance;
+}
+.vx-finance-lead p {
+  color: var(--vx-ink-2);
+  margin-top: 0.6rem;
+}
+.vx-finance-cta {
+  margin-top: 1.25rem;
+  min-height: 48px;
+  padding-inline: 1.4rem;
+}
+.vx-finance-more {
+  display: grid;
+  gap: 0.75rem;
+}
+.vx-finance-more a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 1.1rem;
   min-height: 64px;
-  padding: 0.75rem 1rem;
   border: 1px solid var(--vx-line);
   border-radius: var(--vx-radius);
   text-decoration: none;
-  font-weight: 600;
-  line-height: 1.25;
-  transition: border-color 160ms, background-color 160ms;
+  transition: border-color 160ms;
 }
-.vx-finance li a:hover {
+.vx-finance-more a:hover {
   border-color: var(--vx-accent);
 }
-@media (max-width: 1024px) {
-  .vx-finance-inner,
-  .vx-finance ul {
+.vx-finance-more span {
+  font-size: 0.9rem;
+  color: var(--vx-ink-2);
+}
+@media (max-width: 900px) {
+  .vx-finance-inner {
     grid-template-columns: 1fr;
   }
+}
+@media (max-width: 520px) {
+  .vx-finance-lead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* mapa y sucursales: reutiliza el componente de v0, con tipografía y variables de cada variante */
+.vx .vx-map {
+  font-family: var(--vx-font-body);
+}
+.vx .vx-map :is(h1, h2, h3, h4) {
+  font-family: var(--vx-font-display);
+  font-style: var(--vx-title-style);
+  font-weight: var(--vx-title-weight);
+  letter-spacing: var(--vx-title-tracking);
 }
 
 /* móvil: marcadores a 44 px y controles en dos filas, para no pegarse al botón "Conocé más" */
@@ -1109,4 +1146,10 @@ main#inicio {
 /* el toggle tarjetas/lista solo se muestra en v3 (ver v3.css) */
 .vx-viewtoggle {
   display: none;
+}
+
+#catalogo,
+#financiacion,
+#sucursal {
+  scroll-margin-top: var(--vx-bar-h);
 }

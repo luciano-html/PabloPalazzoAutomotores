@@ -25,6 +25,12 @@ import { VARIANTS, VariantId } from './variantsMeta';
 
 const NAV_ID = 'vx-sidenav';
 
+/** Ítems de la barra que tienen su propia sección en la página: hacen scroll en vez de abrir el sidebar. */
+const BAR_SCROLL_TARGET: Partial<Record<NavSectionId, string>> = {
+  financiacion: 'financiacion',
+  sucursales: 'sucursal',
+};
+
 function smoothTo(id: string, focusSearch = false) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -60,6 +66,11 @@ export function VariantApp({ variant }: { variant: VariantId }) {
     setNavSection('catalogo');
     setNavLevel(1);
     setNavOpen(true);
+  };
+
+  const goSection = (target: string) => {
+    if (app.isAdminView) app.toggleView(false);
+    window.setTimeout(() => smoothTo(target), 80);
   };
 
   const goCatalog = (focusSearch = false) => {
@@ -125,18 +136,36 @@ export function VariantApp({ variant }: { variant: VariantId }) {
           </a>
 
           <nav className="vx-bar-nav" aria-label="Navegación principal">
-            {NAV_ORDER.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="vx-bar-link"
-                aria-expanded={navOpen && navSection === item.id}
-                aria-controls={NAV_ID}
-                onClick={() => openSection(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
+            {NAV_ORDER.map((item) => {
+              const target = BAR_SCROLL_TARGET[item.id];
+              if (target) {
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${target}`}
+                    className="vx-bar-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      goSection(target);
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="vx-bar-link"
+                  aria-expanded={navOpen && navSection === item.id}
+                  aria-controls={NAV_ID}
+                  onClick={() => openSection(item.id)}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </nav>
 
           <button type="button" className="vx-bar-search" aria-label="Buscar en el catálogo" onClick={() => goCatalog(true)}>
@@ -463,27 +492,59 @@ export function VariantApp({ variant }: { variant: VariantId }) {
 
               <section id="financiacion" className="vx-finance" aria-labelledby="vx-finance-title">
                 <div className="vx-wrap vx-finance-inner">
-                  <div>
-                    <h2 id="vx-finance-title">Financiación y canje</h2>
-                    <p>{config.experienceNote}</p>
+                  <div className="vx-finance-lead">
+                    <p className="vx-finance-figure tabular" aria-hidden="true">
+                      50%
+                    </p>
+                    <div>
+                      <h2 id="vx-finance-title">Entrega del 50% y el resto en cuotas</h2>
+                      <p>Financiación y canje en los dos locales de Santo Tomé.</p>
+                      <a
+                        className="vx-btn vx-btn-wa vx-finance-cta"
+                        href={buildWhatsAppGeneralUrl(
+                          config,
+                          `Hola ${config.businessName}! Quería consultar por la entrega del 50% y el resto en cuotas.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <WhatsAppIcon size={18} />
+                        Consultá tu financiación
+                      </a>
+                    </div>
                   </div>
-                  <ul>
-                    {sections
-                      .find((s) => s.id === 'financiacion')
-                      ?.links.filter((l) => l.href)
-                      .slice(0, 3)
-                      .map((l) => (
-                        <li key={l.id}>
-                          <a href={l.href} target="_blank" rel="noopener noreferrer">
-                            {l.label}
-                          </a>
-                        </li>
-                      ))}
+                  <ul className="vx-finance-more">
+                    <li>
+                      <a
+                        href={buildWhatsAppGeneralUrl(
+                          config,
+                          `Hola ${config.businessName}! Quería cotizar mi usado para dejarlo como parte de pago.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <strong>Tomamos tu usado</strong>
+                        <span>Lo cotizamos y lo dejás como parte de pago.</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={buildWhatsAppGeneralUrl(
+                          config,
+                          `Hola ${config.businessName}! Quería consultar cómo funciona la consignación para vender mi auto.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <strong>Consignaciones</strong>
+                        <span>Dejás tu auto con nosotros y lo vendemos por vos.</span>
+                      </a>
+                    </li>
                   </ul>
                 </div>
               </section>
 
-              <div className="vx-legacy">
+              <div className="vx-legacy vx-map">
                 <ShowroomMap config={config} />
               </div>
             </>

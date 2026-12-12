@@ -273,3 +273,18 @@ html[data-variant='v3'] {
     font-size: 0.8rem;
   }
 }
+
+.vx[data-variant='v3'] .vx-map {
+  --color-asphalt: #14161a;
+  --color-bay: #1a1d23;
+  --color-steel: #232730;
+  --color-border: #2a2e36;
+  --color-border-strong: #3a404c;
+  --color-accent-vivid: #6b97ff;
+  --color-accent-text: #a9c2ff;
+}
+.vx[data-variant='v3'] .vx-finance-figure {
+  font-family: var(--vx-font-num);
+  color: var(--vx-brand);
+  font-weight: 500;
+}

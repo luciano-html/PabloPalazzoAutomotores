@@ -173,3 +173,18 @@ html[data-variant='v4'] {
     padding-bottom: 4.5rem;
   }
 }
+
+.vx[data-variant='v4'] .vx-map {
+  --color-asphalt: #0a0d1c;
+  --color-bay: #11163a;
+  --color-steel: #1a2150;
+  --color-border: rgba(255, 255, 255, 0.16);
+  --color-border-strong: rgba(255, 255, 255, 0.3);
+}
+.vx[data-variant='v4'] .vx-finance-figure {
+  color: #fff;
+  font-weight: 900;
+}
+.vx[data-variant='v4'] .vx-finance-more a {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}

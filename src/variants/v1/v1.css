@@ -182,3 +182,21 @@ html[data-variant='v1'] {
   color: var(--vx-ink);
   border-bottom-color: var(--vx-ink);
 }
+
+.vx[data-variant='v1'] .vx-map {
+  --color-asphalt: #101319;
+  --color-bay: #181b22;
+  --color-steel: #20242c;
+  --color-border: rgba(242, 242, 240, 0.14);
+  --color-border-strong: rgba(242, 242, 240, 0.26);
+}
+.vx[data-variant='v1'] .vx-finance-figure {
+  color: #f2f2f0;
+  font-weight: 200;
+}
+.vx[data-variant='v1'] .vx-finance-cta {
+  background: var(--vx-accent);
+  color: var(--vx-accent-ink);
+  text-decoration: none;
+  padding-inline: 1.4rem;
+}
