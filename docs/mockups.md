@@ -47,7 +47,7 @@ Critique 21/32 (Aceptable) y audit 15/20 (Bueno). Informes en `.impeccable/criti
 
 ## Ajustes a v3 (variante principal)
 - **Entrada de textos del hero:** v3 usa la misma que v5 (marca, modelo, fila de datos y botón suben y aparecen, escalonados 0 / 80 / 170 / 240 ms, 520 ms). Vive en `vx-base.css` (`[data-text-rise]`) y la comparten ambas variantes.
-- **Catálogo:** 1 px de separación entre tarjetas, mostrando el fondo de la página (sin línea gris); las tarjetas pasan a `#1a1d23` para leerse como bloques. Aplica también a la vista de lista.
+- **Catálogo:** 8 px de separación entre tarjetas, mostrando el fondo de la página (sin línea gris); las tarjetas pasan a `#1a1d23` para leerse como bloques. Aplica también a la vista de lista.
 
 ## Pendientes y diferencias con el brief
 - **No se hizo:** conteo animado de números en v3.

@@ -106,7 +106,7 @@ html[data-variant='v3'] {
   font-family: var(--vx-font-num);
 }
 .vx[data-variant='v3'] .vx-grid {
-  gap: 1px;
+  gap: 8px;
 }
 .vx[data-variant='v3'] .vx-card {
   background: var(--vx-surface);
