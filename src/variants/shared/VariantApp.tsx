@@ -43,6 +43,7 @@ export function VariantApp({ variant }: { variant: VariantId }) {
   const [navOpen, setNavOpen] = useState(false);
   const [navSection, setNavSection] = useState<NavSectionId>('catalogo');
   const [navLevel, setNavLevel] = useState<1 | 2>(1);
+  const [view, setView] = useState<'cards' | 'list'>('cards');
 
   const sections = useMemo(() => buildNavSections(vehicles, config), [vehicles, config]);
   const { setNavPaused } = app;
@@ -138,7 +139,7 @@ export function VariantApp({ variant }: { variant: VariantId }) {
             ))}
           </nav>
 
-          <button type="button" className="vx-bar-search" onClick={() => goCatalog(true)}>
+          <button type="button" className="vx-bar-search" aria-label="Buscar en el catálogo" onClick={() => goCatalog(true)}>
             <SearchIcon size={16} />
             <span>Buscar</span>
           </button>
@@ -315,10 +316,20 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                 <div className="vx-wrap">
                   <div className="vx-head">
                     <h2 className="vx-h2">{app.hasActiveFilters ? 'Resultados' : 'Catálogo'}</h2>
-                    <p className="vx-head-meta tabular">
-                      {app.filteredVehicles.length}{' '}
-                      {app.filteredVehicles.length === 1 ? 'unidad' : 'unidades'}
-                    </p>
+                    <div className="vx-head-tools">
+                      <div className="vx-viewtoggle" role="group" aria-label="Vista del catálogo">
+                        <button type="button" aria-pressed={view === 'cards'} onClick={() => setView('cards')}>
+                          Tarjetas
+                        </button>
+                        <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>
+                          Lista
+                        </button>
+                      </div>
+                      <p className="vx-head-meta tabular">
+                        {app.filteredVehicles.length}{' '}
+                        {app.filteredVehicles.length === 1 ? 'unidad' : 'unidades'}
+                      </p>
+                    </div>
                   </div>
 
                   <search className="vx-filters" aria-label="Buscador y filtros de inventario">
@@ -441,12 +452,34 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                       </button>
                     </div>
                   ) : (
-                    <div className="vx-grid">
+                    <div className="vx-grid" data-view={view}>
                       {app.filteredVehicles.map((v, i) => (
                         <VariantCard key={v.id} vehicle={v} config={config} index={i} onSelect={app.setSelectedVehicle} />
                       ))}
                     </div>
                   )}
+                </div>
+              </section>
+
+              <section id="financiacion" className="vx-finance" aria-labelledby="vx-finance-title">
+                <div className="vx-wrap vx-finance-inner">
+                  <div>
+                    <h2 id="vx-finance-title">Financiación y canje</h2>
+                    <p>{config.experienceNote}</p>
+                  </div>
+                  <ul>
+                    {sections
+                      .find((s) => s.id === 'financiacion')
+                      ?.links.filter((l) => l.href)
+                      .slice(0, 3)
+                      .map((l) => (
+                        <li key={l.id}>
+                          <a href={l.href} target="_blank" rel="noopener noreferrer">
+                            {l.label}
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
                 </div>
               </section>
 

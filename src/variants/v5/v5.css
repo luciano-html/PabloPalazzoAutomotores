@@ -55,6 +55,9 @@ html[data-variant='v5'] {
 .vx[data-variant='v5'] .vx-slide-model {
   text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
 }
+.vx[data-variant='v5'] .vx-slide-brand {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
+}
 .vx[data-variant='v5'] .vx-slide-sub {
   display: none;
 }
@@ -223,4 +226,45 @@ html[data-variant='v5'] {
 }
 .vx[data-variant='v5'] .vx-footer {
   background: #050824;
+}
+
+/* la franja a −16° sale del hero y recorre el catálogo */
+.vx[data-variant='v5'] .vx-h2::after {
+  content: '';
+  flex: 1;
+  height: 8px;
+  background: var(--vx-accent);
+  transform: rotate(-1.4deg);
+  transform-origin: left center;
+  min-width: 3rem;
+}
+.vx[data-variant='v5'] .vx-card-media::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  bottom: 16%;
+  width: 60%;
+  height: 9px;
+  background: var(--vx-accent);
+  transform: rotate(-16deg);
+  transform-origin: left bottom;
+  opacity: 0;
+  transition: opacity 200ms, transform 300ms var(--vx-ease);
+}
+.vx[data-variant='v5'] .vx-card:hover .vx-card-media::after {
+  opacity: 1;
+  transform: rotate(-16deg) translateX(20%);
+}
+.vx[data-variant='v5'] .vx-card-title {
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+}
+.vx[data-variant='v5'] .vx-finance {
+  background: #0d1345;
+}
+.vx[data-variant='v5'] .vx-finance li a {
+  font-family: var(--vx-font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.2rem;
 }

@@ -9,7 +9,8 @@ html[data-variant='v3'] {
   --vx-ink: #e9ebef;
   --vx-ink-2: #8b93a3;
   --vx-line: #2a2e36;
-  --vx-brand: #2f6bff;
+  --vx-brand: #6b97ff;
+  --vx-brand-solid: #2b63f5;
   --vx-accent: #ec8a2c;
   --vx-accent-ink: #0a0f3d;
   --vx-bar-bg: rgba(20, 22, 26, 0.86);
@@ -63,7 +64,8 @@ html[data-variant='v3'] {
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.2em;
-  color: var(--vx-brand);
+  color: #a9c2ff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
   opacity: 1;
 }
 .vx[data-variant='v3'] .vx-slide-sub {
@@ -86,7 +88,7 @@ html[data-variant='v3'] {
   border-radius: 0;
 }
 .vx[data-variant='v3'] .vx-pill:hover {
-  background: var(--vx-brand);
+  background: var(--vx-brand-solid);
   color: #fff;
 }
 .vx[data-variant='v3'] .vx-icon-btn {
@@ -164,7 +166,7 @@ html[data-variant='v3'] {
 .vx[data-variant='v3'] .vx-badge {
   font-family: var(--vx-font-num);
   background: rgba(20, 22, 26, 0.88);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 .vx[data-variant='v3'] .vx-badge[data-status='disponible'] {
   background: rgba(20, 22, 26, 0.88);
@@ -172,8 +174,8 @@ html[data-variant='v3'] {
   border-left: 2px solid var(--vx-accent);
 }
 .vx[data-variant='v3'] .vx-cat input:checked + span {
-  background: var(--vx-brand);
-  border-color: var(--vx-brand);
+  background: var(--vx-brand-solid);
+  border-color: var(--vx-brand-solid);
   color: #fff;
 }
 .vx[data-variant='v3'] .vx-cat span,
@@ -182,4 +184,92 @@ html[data-variant='v3'] {
 }
 .vx[data-variant='v3'] .vx-btn-wa {
   background: var(--vx-accent);
+}
+
+/* vista de lista / tabla (alternativa a las tarjetas) */
+.vx[data-variant='v3'] .vx-viewtoggle {
+  display: inline-flex;
+  border: 1px solid var(--vx-line);
+}
+.vx[data-variant='v3'] .vx-viewtoggle button {
+  min-height: 44px;
+  padding-inline: 1.1rem;
+  font-family: var(--vx-font-num);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vx-ink-2);
+}
+.vx[data-variant='v3'] .vx-viewtoggle button[aria-pressed='true'] {
+  background: var(--vx-brand-solid);
+  color: #fff;
+}
+@media (min-width: 900px) {
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] {
+    grid-template-columns: 1fr;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card {
+    grid-template-columns: 150px 1fr;
+    grid-template-rows: auto;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 120px;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-body {
+    display: grid;
+    grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr) 100px 250px;
+    grid-template-areas:
+      'cat specs price actions'
+      'title specs price actions'
+      'version specs price actions';
+    align-items: center;
+    column-gap: 1.25rem;
+    padding: 0.75rem 1rem;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-cat {
+    grid-area: cat;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-title {
+    grid-area: title;
+    font-size: 1.15rem;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-version {
+    grid-area: version;
+    min-height: 0;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-specs {
+    grid-area: specs;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    border-top: 0;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-specs div {
+    display: grid;
+    gap: 0.15rem;
+    border-bottom: 0;
+    padding: 0;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-specs dd {
+    text-align: left;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-price {
+    grid-area: price;
+    margin: 0;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-actions {
+    grid-area: actions;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: auto 1fr;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-btn {
+    white-space: nowrap;
+  }
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-specs dd {
+    font-size: 0.8rem;
+  }
 }

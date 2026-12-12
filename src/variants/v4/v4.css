@@ -22,7 +22,7 @@ html[data-variant='v4'] {
   --vx-title-tracking: 0;
   --vx-pill-radius: 0;
   --vx-hero-t: 600ms;
-  --cut: 28px;
+  --cut: 44px;
 }
 
 .vx[data-variant='v4'] .vx-bar {
@@ -89,15 +89,23 @@ html[data-variant='v4'] {
 /* planos: catálogo sobre azul de marca */
 .vx[data-variant='v4'] .vx-catalog {
   background: #0c1148;
-  margin-top: -1px;
-  padding-top: clamp(4rem, 9vw, 7rem);
+  margin-top: -56px;
+  padding-top: calc(clamp(4rem, 9vw, 7rem) + 56px);
+  clip-path: polygon(0 56px, 100% 0, 100% calc(100% - 56px), 0 100%);
+  padding-bottom: calc(clamp(3rem, 8vw, 6rem) + 56px);
+}
+.vx[data-variant='v4'] .vx-finance {
+  background: #0a0d1c;
+  margin-top: -56px;
+  padding-top: calc(clamp(2rem, 5vw, 3.5rem) + 56px);
+  border: 0;
 }
 .vx[data-variant='v4'] .vx-h2 {
   font-size: clamp(2rem, 5vw, 3.6rem);
   font-weight: 900;
   display: inline-block;
   padding-bottom: 0.4rem;
-  border-bottom: 6px solid var(--vx-accent);
+  border-bottom: 6px solid #fff;
 }
 .vx[data-variant='v4'] .vx-card {
   background: #0a0d1c;
@@ -105,7 +113,7 @@ html[data-variant='v4'] {
   border-radius: 0;
 }
 .vx[data-variant='v4'] .vx-card-media {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%);
   aspect-ratio: 4 / 4.4;
 }
 .vx[data-variant='v4'] .vx-card-body {
@@ -120,9 +128,7 @@ html[data-variant='v4'] {
   background: #fff;
   color: #0a0d1c;
 }
-.vx[data-variant='v4'] .vx-badge[data-status='disponible'] {
-  background: var(--vx-accent);
-}
+
 .vx[data-variant='v4'] .vx-btn {
   border-radius: 0;
   text-transform: uppercase;
@@ -145,9 +151,9 @@ html[data-variant='v4'] {
   font-size: 0.78rem;
 }
 .vx[data-variant='v4'] .vx-cat input:checked + span {
-  background: var(--vx-accent);
-  border-color: var(--vx-accent);
-  color: var(--vx-accent-ink);
+  background: #fff;
+  border-color: #fff;
+  color: #0a0d1c;
 }
 .vx[data-variant='v4'] input[type='search'],
 .vx[data-variant='v4'] select {
@@ -156,4 +162,14 @@ html[data-variant='v4'] {
 .vx[data-variant='v4'] .vx-footer {
   background: #0a0d1c;
   border-top: 6px solid var(--vx-brand);
+}
+
+@media (max-width: 720px) {
+  /* el corte diagonal del hero come altura: más aire entre el botón y los controles */
+  .vx[data-variant='v4'] .vx-slide-copy {
+    padding-bottom: 13.5rem;
+  }
+  .vx[data-variant='v4'] .vx-controls {
+    padding-bottom: 4.5rem;
+  }
 }

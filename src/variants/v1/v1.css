@@ -115,15 +115,17 @@ html[data-variant='v1'] {
   font-size: 0.95rem;
 }
 .vx[data-variant='v1'] .vx-badge {
-  background: transparent;
+  background: rgba(16, 19, 25, 0.82);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  font-size: 0.64rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
 }
-.vx[data-variant='v1'] .vx-badge[data-status='disponible'] {
-  background: transparent;
-  color: #fff;
+/* una sola acción por tarjeta: la foto ya abre la ficha */
+.vx[data-variant='v1'] .vx-card-actions {
+  grid-template-columns: 1fr;
+}
+.vx[data-variant='v1'] .vx-btn-ghost {
+  display: none;
 }
 .vx[data-variant='v1'] .vx-btn {
   min-height: 44px;
@@ -133,13 +135,31 @@ html[data-variant='v1'] {
   font-weight: 500;
 }
 .vx[data-variant='v1'] .vx-btn-wa {
+  justify-content: flex-start;
+  padding-inline: 0;
   background: transparent;
   color: var(--vx-accent);
-  border: 1px solid var(--vx-accent);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
 .vx[data-variant='v1'] .vx-btn-wa:hover {
-  background: var(--vx-accent);
-  color: var(--vx-accent-ink);
+  filter: brightness(1.15);
+}
+.vx[data-variant='v1'] .vx-btn-off {
+  justify-content: flex-start;
+  padding-inline: 0;
+  border: 0;
+}
+/* el navy de la marca vuelve en los cierres de página */
+.vx[data-variant='v1'] .vx-footer,
+.vx[data-variant='v1'] .vx-finance {
+  background: #070b2e;
+  border-color: #25307a;
+}
+.vx[data-variant='v1'] .vx-side-cat[aria-current='true'] {
+  box-shadow: inset 3px 0 0 var(--vx-accent);
+  padding-left: 0.75rem;
 }
 .vx[data-variant='v1'] .vx-filters form {
   border-block-color: var(--vx-line);
@@ -161,7 +181,4 @@ html[data-variant='v1'] {
   background: transparent;
   color: var(--vx-ink);
   border-bottom-color: var(--vx-ink);
-}
-.vx[data-variant='v1'] .vx-footer {
-  border-top: 0;
 }

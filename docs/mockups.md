@@ -29,12 +29,25 @@ Solo la presentación. v0 no cambió: no se tocaron `App.tsx` ni `global.css`. L
 - Sidebar: abrir, Esc, foco de vuelta, scroll liberado; filtros por categoría, marca y "vendidos recientes"; drill-down mobile (marcas con su cantidad).
 - v0 sigue cargando.
 
+## Critique y audit (2026-12-12) y qué se corrigió
+Critique 21/32 (Aceptable) y audit 15/20 (Bueno). Informes en `.impeccable/critique/` y `.impeccable/audit/`. Corregido:
+- **Buscador:** el ícono ya no tapa el placeholder (las 5).
+- **Badge de estado:** ya no aparece "Listo para transferir" en las unidades disponibles; solo Reservado y Vendido, a 12 px o más.
+- **v1:** una sola acción por tarjeta, sin chips con borde; el navy vuelve en el footer y la franja de financiación.
+- **v3:** azul aclarado (`#6b97ff` para texto, `#2b63f5` para fondos) para superar 4,5:1; kicker del hero con sombra; **toggle Tarjetas/Lista** (vista de tabla en desktop).
+- **v4:** diagonales en el catálogo, la franja de financiación y las tarjetas; un solo acento (naranja solo en el CTA y el kicker); controles del hero separados del botón en mobile.
+- **v5:** la franja a −16° recorre el título del catálogo y las tarjetas en hover.
+- **Todas:** miniaturas de 540 px para las tarjetas (`scripts/miniaturas-tarjetas.js`, `public/vehicles/thumbs/`, mismas fotos reducidas), franja "Financiación y canje" en la página, marcadores y botones a 44 px, scroll del body y de `html` bloqueado con el sidebar abierto, `BUSCAR` solo con ícono bajo 420 px, reduced-motion sin zoom ni desplazamiento en hover.
+- Detector sobre las páginas renderizadas: **0 hallazgos** en las 5 a 1440 y 390 px (antes 13–16 en v1 y v3).
+
 ## Pendientes y diferencias con el brief
-- **No se hizo:** conteo animado de números en v3, ni la alternancia tarjetas/lista (el brief la marcaba como "posibilidad").
-- **No se hizo:** capturas de pantalla ni comparación lado a lado con v0 (pediste demos funcionando, no capturas).
-- v0 no tiene el selector flotante (para no tocarlo): se salta de v0 a las demás por URL.
-- La ficha (`VehicleModal`), el mapa y el panel de gestión conservan el aspecto navy de v0 en todas las variantes. En v2 (clara) contrastan.
-- Sin revisar: pasada completa de `/impeccable critique` y audit por variante, contraste WCAG medido, y 768 px.
+- **No se hizo:** conteo animado de números en v3.
+- **No se hizo:** capturas ni comparación lado a lado con v0 (pediste demos funcionando).
+- **No se hizo:** variante con precio visible. Hoy solo la Kangoo publica precio, y mostrar cuotas o "desde" sería inventar datos. Hace falta que el cliente confirme qué mostrar.
+- v0 no tiene el selector flotante (para no tocarlo).
+- La ficha, el mapa y el panel de gestión conservan el aspecto navy de v0 en todas las variantes. En v2 (clara) contrastan.
+- Los 93 avisos `design-system-*` del detector sobre el código comparan contra `DESIGN.md`, que describe v0; no son defectos de las variantes.
+- Sin revisar: 768 px, navegación completa por teclado, la consola de v1 y v2, y una unidad en estado Reservado (no hay en los datos).
 - El mapa carga tiles de OpenStreetMap (igual que v0).
 
 ## Recomendación

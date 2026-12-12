@@ -42,7 +42,9 @@ export function SideNav({
     if (!open) return;
     openerRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
 
     const focusTimer = window.setTimeout(() => {
       panelRef.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
@@ -76,6 +78,7 @@ export function SideNav({
       window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       openerRef.current?.focus?.();
     };
   }, [open]);

@@ -132,6 +132,7 @@
 
 .vx-burger {
   display: none;
+  flex: none;
   width: 44px;
   height: 44px;
   place-items: center;
@@ -142,6 +143,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  min-height: 44px;
   text-decoration: none;
   flex: none;
 }
@@ -156,7 +158,7 @@
   font-size: 0.95rem;
 }
 .vx-logo-text small {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.7;
@@ -408,7 +410,7 @@
 }
 .vx-slide-scrim {
   background:
-    linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.45) 32%, rgba(0, 0, 0, 0) 62%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.55) 38%, rgba(0, 0, 0, 0) 70%),
     linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 22%);
 }
 
@@ -529,6 +531,16 @@
     transition: none;
     animation: none;
   }
+  /* los cambios de color/borde se conservan como feedback; se quita solo el movimiento */
+  .vx-card,
+  .vx-card-media img,
+  .vx-side-caret {
+    transition-property: color, background-color, border-color, opacity, box-shadow;
+  }
+  .vx-card-media:hover img,
+  .vx-card:hover {
+    transform: none !important;
+  }
 }
 
 .vx-arrows {
@@ -611,9 +623,6 @@
   color: var(--vx-ink-2);
   pointer-events: none;
 }
-.vx .vx-search-wrap input {
-  padding-left: 2.5rem;
-}
 .vx input[type='search'],
 .vx select {
   width: 100%;
@@ -623,6 +632,9 @@
   color: var(--vx-ink);
   border: 1px solid var(--vx-line);
   border-radius: var(--vx-radius);
+}
+.vx .vx-search-wrap input[type='search'] {
+  padding-left: 2.75rem;
 }
 .vx input[type='search']::placeholder {
   color: var(--vx-ink-2);
@@ -667,8 +679,8 @@
   cursor: pointer;
 }
 .vx-check input {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   accent-color: var(--vx-accent);
 }
 .vx-link-btn {
@@ -721,7 +733,7 @@
   left: 0.75rem;
   top: 0.75rem;
   padding: 0.3rem 0.65rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: rgba(0, 0, 0, 0.72);
@@ -924,7 +936,7 @@ main#inicio {
 }
 .vx-switcher-hide {
   width: 100%;
-  min-height: 36px;
+  min-height: 44px;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -985,12 +997,6 @@ main#inicio {
   .vx-counter {
     display: none;
   }
-  .vx-marker {
-    width: 28px;
-  }
-  .vx-slide-copy {
-    padding-bottom: 6.5rem;
-  }
 
   /* sidebar a pantalla completa, 2 niveles (drill-down) */
   .vx-sidenav {
@@ -1020,4 +1026,87 @@ main#inicio {
   .vx-filters form {
     grid-template-columns: 1fr;
   }
+}
+
+/* ───────── Franja Financiación y canje ───────── */
+.vx-finance {
+  border-block: 1px solid var(--vx-line);
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  background: var(--vx-surface);
+}
+.vx-finance-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr;
+  gap: 1.5rem 3rem;
+  align-items: center;
+}
+.vx-finance h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+}
+.vx-finance p {
+  color: var(--vx-ink-2);
+  margin-top: 0.6rem;
+  max-width: 40ch;
+}
+.vx-finance ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.vx-finance li a {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--vx-line);
+  border-radius: var(--vx-radius);
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: border-color 160ms, background-color 160ms;
+}
+.vx-finance li a:hover {
+  border-color: var(--vx-accent);
+}
+@media (max-width: 1024px) {
+  .vx-finance-inner,
+  .vx-finance ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* móvil: marcadores a 44 px y controles en dos filas, para no pegarse al botón "Conocé más" */
+@media (max-width: 720px) {
+  .vx-controls {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 0.25rem;
+  }
+  .vx-marker {
+    width: 44px;
+  }
+  .vx-slide-copy {
+    padding-bottom: 10.5rem;
+  }
+}
+@media (max-width: 420px) {
+  .vx-bar-search span {
+    display: none;
+  }
+  .vx-bar-search {
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
+.vx-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* el toggle tarjetas/lista solo se muestra en v3 (ver v3.css) */
+.vx-viewtoggle {
+  display: none;
 }
