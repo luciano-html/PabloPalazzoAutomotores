@@ -120,3 +120,14 @@ footer {
   color: #a0a7d6;
   font-size: 0.85rem;
 }
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  font-size: 1rem;
+  text-underline-offset: 0.25em;
+}
+footer p {
+  margin: 0;
+}
